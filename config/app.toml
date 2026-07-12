@@ -1,0 +1,83 @@
+[application]
+name = "Portfolio analytics"
+page_title = "Portfolio analytics"
+page_icon = ":material/analytics:"
+layout = "wide"
+initial_sidebar_state = "collapsed"
+minimum_assets = 2
+
+[data]
+benchmark_ticker = "SPY"
+interval = "1d"
+auto_adjust = true
+trading_days_per_year = 252
+walk_forward_lookback_days = 60
+default_history_years = 3
+date_presets_years = [1, 3, 5, 10]
+search_max_results = 8
+cache_ttl_seconds = 900
+allowed_quote_types = ["EQUITY", "ETF", "MUTUALFUND", "INDEX", "CURRENCY"]
+
+[allocation]
+methods = ["Inverse Volatility", "Equal Weight"]
+default_method = "Inverse Volatility"
+default_risk_free_rate = 0.04
+default_inflation_rate = 0.03
+rate_min_percent = 0.0
+rate_max_percent = 10.0
+rate_step_percent = 0.10
+
+[monte_carlo]
+default_enabled = false
+default_account_balance = 10000.0
+minimum_account_balance = 100.0
+maximum_account_balance = 10000000.0
+account_balance_step = 1000.0
+default_trading_years = 10
+minimum_trading_years = 1
+maximum_trading_years = 30
+default_simulation_count = 1000
+minimum_simulation_count = 100
+maximum_simulation_count = 5000
+simulation_count_step = 100
+default_seed = 42
+maximum_seed = 10000000
+max_total_paths = 50000000
+percentiles = [5, 25, 50, 75, 95]
+display_path_count = 200
+histogram_bins = 60
+
+[plots]
+figure_width = 10
+price_history_height = 5
+standard_height = 4
+allocation_height = 7
+heatmap_height = 6
+line_width = 1.6
+portfolio_line_width = 2.0
+small_holding_threshold = 0.02
+allocation_label_threshold_percent = 2.0
+
+[quick_add]
+"Mega-cap tech" = ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA"]
+"ETFs" = ["SPY", "QQQ", "VOO", "VTI", "IWM"]
+"Finance" = ["JPM", "V", "MA", "BAC", "GS"]
+
+[ticker_metadata]
+AAPL = ["Apple Inc.", "NASDAQ"]
+MSFT = ["Microsoft Corp.", "NASDAQ"]
+GOOGL = ["Alphabet Inc.", "NASDAQ"]
+AMZN = ["Amazon.com Inc.", "NASDAQ"]
+META = ["Meta Platforms", "NASDAQ"]
+NVDA = ["NVIDIA Corp.", "NASDAQ"]
+SPY = ["SPDR S&P 500 ETF", "NYSE Arca"]
+QQQ = ["Invesco QQQ Trust", "NASDAQ"]
+VOO = ["Vanguard S&P 500 ETF", "NYSE Arca"]
+VTI = ["Vanguard Total Stock Market ETF", "NYSE Arca"]
+IWM = ["iShares Russell 2000 ETF", "NYSE Arca"]
+JPM = ["JPMorgan Chase", "NYSE"]
+V = ["Visa Inc.", "NYSE"]
+MA = ["Mastercard Inc.", "NYSE"]
+BAC = ["Bank of America", "NYSE"]
+GS = ["Goldman Sachs", "NYSE"]
+

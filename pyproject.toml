@@ -1,0 +1,20 @@
+[project]
+name = "ai-infrostructure"
+version = "0.2.0"
+description = "Portfolio analytics dashboard: inverse-volatility & equal-weight allocations, statistics, and Monte Carlo projection."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "seaborn>=0.13.2",
+    "streamlit>=1.59.0",
+    "yfinance>=1.5.1",
+]
+
+[project.scripts]
+portfolio-dashboard = "streamlit run src/dashboard/app.py --server.headless true"
+
+[tool.setuptools.packages.find]
+where = ["src"]
